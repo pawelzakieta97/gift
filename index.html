@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171512">
+  <title>A little surprise for you</title>
+  <style>
+    :root { color-scheme: dark; --gold:#e7c98a; --cream:#f7f1e7; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: grid; place-items: center;
+      padding: 28px 16px; color: var(--cream);
+      font-family: Georgia, "Times New Roman", serif;
+      background:
+        radial-gradient(ellipse at 50% 0%, #51432d 0, transparent 48%),
+        linear-gradient(145deg, #24211c, #11100e 72%);
+    }
+    .card {
+      width: min(100%, 440px); text-align: center; padding: 38px 28px 30px;
+      border: 1px solid rgba(231,201,138,.42); border-radius: 22px;
+      background: linear-gradient(160deg, rgba(255,255,255,.07), rgba(255,255,255,.025));
+      box-shadow: 0 24px 80px #0009; position: relative; overflow: hidden;
+    }
+    .card:before { content:""; position:absolute; inset:9px; border:1px solid #e7c98a30; border-radius:15px; pointer-events:none; }
+    .eyebrow { color:var(--gold); letter-spacing:.22em; text-transform:uppercase; font: 11px/1.5 Arial,sans-serif; }
+    h1 { font-size: clamp(34px, 9vw, 46px); font-weight:400; line-height:1.05; margin:14px 0 10px; }
+    .intro { color:#d5cdbf; font: 15px/1.65 Arial,sans-serif; margin:0 auto 24px; max-width:290px; }
+    .gift { font-size:76px; line-height:1; margin:18px 0 22px; filter: drop-shadow(0 8px 14px #0008); }
+    .voucher { margin:25px 0 18px; padding:19px 14px; border-radius:13px; color:#211c14; background:linear-gradient(135deg,#f8edda,#e6cf9e); }
+    .voucher-label { font:10px Arial,sans-serif; letter-spacing:.18em; text-transform:uppercase; opacity:.72; }
+    #voucherCode { display:block; overflow-wrap:anywhere; margin-top:10px; font: bold 19px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace; letter-spacing:.04em; }
+    .actions { display:grid; gap:10px; margin-top:16px; }
+    button, .shop {
+      display:block; width:100%; border:0; border-radius:999px; padding:14px 18px;
+      font: bold 13px Arial,sans-serif; letter-spacing:.04em; text-decoration:none; cursor:pointer;
+    }
+    button { color:#211c14; background:var(--gold); }
+    .shop { color:var(--cream); border:1px solid #ffffff55; background:transparent; }
+    button:focus-visible, .shop:focus-visible { outline:3px solid white; outline-offset:3px; }
+    .foot { color:#aaa092; font:12px/1.6 Arial,sans-serif; margin:23px 0 0; }
+    .error { display:none; color:#f2b7a9; font:14px/1.5 Arial,sans-serif; margin-top:20px; }
+    @media (prefers-reduced-motion:no-preference) { .card { animation: arrive .7s ease-out both; } @keyframes arrive { from {opacity:0; transform:translateY(12px)} to {opacity:1; transform:none} } }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="eyebrow">A little something for you</div>
+    <h1>You've got a gift!</h1>
+    <p class="intro">Because you deserve something lovely. Enjoy choosing something just for you.</p>
+    <div class="gift" aria-hidden="true">🎁</div>
+    <div class="eyebrow">Your Galaxus surprise</div>
+    <section class="voucher" aria-label="Your gift voucher code">
+      <div class="voucher-label">Your voucher code</div>
+      <code id="voucherCode">Loading your surprise…</code>
+    </section>
+    <div class="actions">
+      <button id="copyButton" type="button">Copy voucher code</button>
+      <a class="shop" href="https://www.galaxus.ch/" target="_blank" rel="noopener noreferrer">Explore Galaxus</a>
+    </div>
+    <p class="foot">Have fun finding something you love. ❤️</p>
+    <p class="error" id="error" role="alert">This gift link doesn't contain a voucher code. Please check the QR code.</p>
+  </main>
+  <script>
+    // Accepts ?code=YOUR_CODE (recommended for simplicity), or #YOUR_CODE.
+    // Use textContent rather than innerHTML so a URL value is displayed safely.
+    const params = new URLSearchParams(window.location.search);
+    const code = params.get("code") || decodeURIComponent(window.location.hash.slice(1));
+    const codeElement = document.getElementById("voucherCode");
+    const copyButton = document.getElementById("copyButton");
+    const error = document.getElementById("error");
+
+    if (code && code.trim()) {
+      codeElement.textContent = code.trim();
+      copyButton.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(code.trim());
+          copyButton.textContent = "Copied!";
+          setTimeout(() => copyButton.textContent = "Copy voucher code", 1800);
+        } catch {
+          copyButton.textContent = "Please select and copy the code";
+        }
+      });
+    } else {
+      codeElement.textContent = "No code found";
+      copyButton.hidden = true;
+      error.style.display = "block";
+    }
+  </script>
+</body>
+</html>
