@@ -1,84 +1,134 @@
 
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#ffffff">
-  <title>A gift for Ania</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#a99b88">
+  <title>IT IS CHRISTMAS EVE.</title>
 
   <style>
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
     body {
       margin: 0;
       min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 24px 16px;
-      background: #fff;
-      color: #171717;
-      font-family: "Courier New", monospace;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 20px;
+      background: #a99b88;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #242424;
     }
 
-    .card {
-      width: min(100%, 420px);
-      padding: 45px 28px;
+    .poster {
+      position: relative;
+      width: min(90%, 700px);
+      min-height: 300px;
+      background: #f5f3ed;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
       text-align: center;
-      border: 1px solid #ddd;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
     }
 
     h1 {
-      font-size: 32px;
-      font-weight: normal;
-      margin: 0 0 20px;
+      margin: 0;
+      font-size: clamp(32px, 8vw, 64px);
+      font-weight: 700;
+      letter-spacing: -2px;
+      line-height: 1.15;
     }
 
-    .intro {
-      font-size: 14px;
-      line-height: 1.7;
-      margin-bottom: 38px;
+    .tape {
+      position: absolute;
+      width: 76px;
+      height: 25px;
+      background: rgba(177, 166, 143, 0.72);
+      background-image: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 3px,
+        rgba(255,255,255,0.12) 4px
+      );
+      box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+      z-index: 2;
+    }
+
+    .top-left {
+      top: -9px;
+      left: -20px;
+      transform: rotate(-38deg);
+    }
+
+    .top-right {
+      top: -9px;
+      right: -20px;
+      transform: rotate(38deg);
+    }
+
+    .bottom-left {
+      bottom: -9px;
+      left: -20px;
+      transform: rotate(38deg);
+    }
+
+    .bottom-right {
+      bottom: -9px;
+      right: -20px;
+      transform: rotate(-38deg);
     }
 
     .voucher {
-      padding: 24px 12px;
-      background: #f7f7f7;
-      border: 1px solid #ddd;
+      width: min(90%, 700px);
+      margin-top: 45px;
+      text-align: center;
     }
 
-    .label {
-      font-size: 10px;
+    .voucher-label {
+      font-size: 11px;
       letter-spacing: 2px;
-      color: #777;
       text-transform: uppercase;
+      margin-bottom: 12px;
     }
 
     #voucherCode {
       display: block;
-      margin-top: 15px;
       font-size: 19px;
       font-weight: bold;
+      letter-spacing: 2px;
       overflow-wrap: anywhere;
+      margin-bottom: 20px;
     }
 
     .prize {
       display: none;
-      margin: 25px 0;
-      font-size: 13px;
-      line-height: 1.8;
+      margin-top: 25px;
+      padding: 24px;
+      background: #f5f3ed;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      line-height: 1.7;
     }
 
     .amount {
       display: block;
-      font-size: 32px;
+      font-size: 38px;
+      font-weight: bold;
       margin: 8px 0;
     }
 
     button, .shop {
       display: block;
       width: 100%;
-      padding: 15px;
-      margin-top: 12px;
+      max-width: 280px;
+      margin: 12px auto;
+      padding: 14px;
       font-family: inherit;
       font-size: 12px;
       letter-spacing: 1px;
@@ -87,70 +137,81 @@
     }
 
     button {
-      background: #171717;
+      background: #242424;
       color: white;
-      border: 1px solid #171717;
+      border: 1px solid #242424;
     }
 
     .shop {
-      background: white;
-      color: #171717;
-      border: 1px solid #ccc;
+      background: #f5f3ed;
+      color: #242424;
+      border: 1px solid #777;
     }
 
     .error {
       display: none;
-      color: #a33;
       font-size: 12px;
-      margin-top: 20px;
+      margin-top: 18px;
+      color: #782f27;
+    }
+
+    button:focus-visible, .shop:focus-visible {
+      outline: 2px solid white;
+      outline-offset: 3px;
     }
   </style>
 </head>
 
 <body>
-  <main class="card">
 
-    <h1>Well done, Ania.</h1>
+  <main class="poster">
+    <span class="tape top-left"></span>
+    <span class="tape top-right"></span>
+    <span class="tape bottom-left"></span>
+    <span class="tape bottom-right"></span>
 
-    <p class="intro">
-      You solved all those super hard riddles.
-    </p>
+    <h1>IT IS CHRISTMAS EVE.</h1>
+  </main>
 
-    <section class="voucher">
-      <div class="label">Your gift code</div>
-      <code id="voucherCode">Checking...</code>
-    </section>
+  <section class="voucher">
 
-    <div class="prize" id="prize">
-      <span class="amount">20 CHF</span>
-      Galaxus gift card
-      <br><br>
-      Redeem at:
-      <br>
-      <strong>galaxus.ch</strong>
-    </div>
+    <div class="voucher-label">Your Christmas gift</div>
+
+    <code id="voucherCode">Checking code...</code>
 
     <button id="copyButton" hidden>COPY CODE</button>
 
-    <a class="shop" id="shopLink"
-       href="https://www.galaxus.ch/"
-       target="_blank"
-       rel="noopener noreferrer"
-       hidden>
-      GO TO GALAXUS →
-    </a>
+    <div class="prize" id="prize">
+      <span class="amount">20 CHF</span>
+      GALAXUS GIFT CARD
+
+      <p>Redeem at galaxus.ch</p>
+
+      <a
+        class="shop"
+        href="https://www.galaxus.ch/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        GO TO GALAXUS →
+      </a>
+    </div>
 
     <p class="error" id="error">
       Invalid gift code. Please check your QR code.
     </p>
 
-  </main>
+  </section>
 
   <script>
-    const params = new URLSearchParams(location.search);
+    // Accepts ?code=XXXX%20XXXX%20XXXX
+    // or #XXXX%20XXXX%20XXXX
+
+    const params = new URLSearchParams(window.location.search);
+
     const code = (
       params.get("code") ||
-      decodeURIComponent(location.hash.slice(1))
+      decodeURIComponent(window.location.hash.slice(1))
     ).trim();
 
     const valid = /^[A-Za-z0-9]{4} [A-Za-z0-9]{4} [A-Za-z0-9]{4}$/.test(code);
@@ -158,30 +219,31 @@
     const codeElement = document.getElementById("voucherCode");
     const prize = document.getElementById("prize");
     const copyButton = document.getElementById("copyButton");
-    const shopLink = document.getElementById("shopLink");
     const error = document.getElementById("error");
 
     if (valid) {
       codeElement.textContent = code;
       prize.style.display = "block";
       copyButton.hidden = false;
-      shopLink.hidden = false;
 
       copyButton.addEventListener("click", async () => {
         try {
           await navigator.clipboard.writeText(code);
           copyButton.textContent = "COPIED!";
+
           setTimeout(() => {
             copyButton.textContent = "COPY CODE";
           }, 1800);
         } catch {
-          copyButton.textContent = "COPY MANUALLY";
+          copyButton.textContent = "PLEASE COPY MANUALLY";
         }
       });
+
     } else {
       codeElement.textContent = "INVALID CODE";
       error.style.display = "block";
     }
   </script>
+
 </body>
 </html>
